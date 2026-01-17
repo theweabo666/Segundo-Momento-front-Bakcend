@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Momento 2 - Front (DOM) + Back (Herencia)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="card">
+      <h1>🔐 Momento 2: Front (DOM) + BackEnd (Herencia / Interfaces)</h1>
+
+      <!-- Área de info en tiempo real -->
+      <p class="muted">
+        Hora actual (actualiza en tiempo real): <span id="clock">--:--:--</span>
+      </p>
+
+      <!-- Interfaz de Usuario -->
+      <section class="form">
+        <label>
+          Usuario
+          <input id="userInput" type="text" placeholder="Ej: admin" autocomplete="username" />
+        </label>
+
+        <label>
+          Contraseña
+          <input id="passInput" type="password" placeholder="Ej: 1234" autocomplete="current-password" />
+        </label>
+
+        <label>
+          Rol
+          <select id="roleSelect">
+            <option value="usuario">Usuario</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+
+        <button id="loginBtn">Ingresar</button>
+        <button id="demoBtn" class="secondary">Ver demo polimorfismo (API)</button>
+      </section>
+
+      <!-- Área designada para resultados -->
+      <section class="results">
+        <div id="resultado" class="result-box">
+          👋 Bienvenido. Ingresa tus credenciales para entrar.
+        </div>
+
+        <h2>Historial de intentos</h2>
+        <ul id="historial" class="history"></ul>
+
+        <h2>Resultado demo polimorfismo</h2>
+        <pre id="demoOut" class="pre"></pre>
+      </section>
+
+      <!-- Contenido post-login (se muestra al entrar) -->
+      <section id="panel" class="panel hidden">
+        <h2>✅ Acceso concedido</h2>
+        <p id="welcomeText"></p>
+        <div id="perms" class="chips"></div>
+        <p class="muted">Todo esto aparece sin recargar la página (DOM + fetch a API).</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
